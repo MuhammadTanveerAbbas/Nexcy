@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-  <h1 align="center">Nexcy - Digital Risk Protection Platform</h1>
+  <h1 align="center">Nexcy 👾 Digital Risk Protection Platform</h1>
   <p align="center">
     A one page <strong>agentic digital risk protection</strong> marketing site built with a terminal-inspired editorial design language.
   </p>
