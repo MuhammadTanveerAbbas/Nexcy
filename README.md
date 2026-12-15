@@ -1,75 +1,115 @@
-<p align="center">
-  <img src="https://i.postimg.cc/rwzKBrsQ/NexBank.png" alt="NexBank Website Preview" />
-</p>
-<div align="center">
+# Nexcy
 
-# NexBank 🏦 Business Website Template 🎨
+A one page marketing site for Nexcy, an agentic digital risk protection
+company. Built with Vite 8, React 19 and Tailwind CSS 4.
 
-</div>
-<br/>
-<div align="center">
-  <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white&style=for-the-badge" height="40" alt="Vite logo" style="margin-right:12px;" />
-  <img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black&style=for-the-badge" height="40" alt="React logo" style="margin-right:12px;" />
-  <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=black&style=for-the-badge" height="40" alt="Tailwind CSS logo" />
-</div>
+The design is editorial and terminal inspired: warm cream canvas, near-black
+ink, hairline rules, mono labels, one signal orange accent and oversized
+grotesk headlines. No gradients, no glow, no decorative blur. Pill buttons sit
+next to square panels. The look follows the current outtake.ai design language
+in principle only: warm paper, an isometric lattice, corner crop marks, a
+centered sentence-case nav and one orange call to action. No reference assets,
+logos or copy are used.
 
----
+## Run it
 
-### 🧠 What is it
+```bash
+pnpm install
+pnpm dev
+pnpm build       # production build into dist/
+pnpm preview
+```
 
-**NexBank** is a modern, fully responsive business website template built with **React.js**, **Tailwind CSS**, and **Vite**.  
-It provides enterprise-ready sections like hero banners, feature showcases, billing details, and testimonials.
+The repo uses `pnpm-lock.yaml`. There is no second lockfile.
 
----
+## Where things live
 
-### 💡 Why it is
+```
+index.html                  page shell, fonts and meta tags
+src/index.css               base styles and @theme tokens (Tailwind 4 is CSS-first,
+                            there is no tailwind.config), lattice, marquee, dialog
+public/favicon.svg          the N mark
+public/Hero-BG.jpeg         hero background
+public/Platform.png         platform image, trimmed to its content
+src/index.css               base styles, lattice texture, marquee, dialog
+src/style.js                shared class recipes (container, headings, body)
+src/constants/index.js      all page copy and data
+src/App.jsx                 section order
+src/components/             one file per section, icons from lucide-react
+```
 
-Businesses need a professional online presence that is **fast, modular, and easy to deploy**.  
-**NexBank** offers a production-ready template that is flexible, visually appealing, and easy to customize.
+Component filenames match their sections. There is no alias map in
+`src/components/index.js`; it imports each section under its own name.
 
----
+## Page order
 
-### ⚙️ What is the Problem
+Numbered sections carry an index in the mono section header. `01` to `16` run:
 
-Many business templates:
+1. Problem `01`, Platform `02` (dark), Coverage `03`
+2. Solutions `04`, Narrative intelligence `05`, Outcomes `06`
+3. Deployment `07`, Console `08` (dark), Case file `09` (dark)
+4. Compare `10`, Industries `11`, Engagements `12`
+5. Resources `13`, Labs `14`, FAQ `15`, Demo `16`
 
-- Lack modular, reusable sections  
-- Are difficult to deploy quickly  
-- Do not provide responsive, performance-optimized design
+The hero, surface ticker and platform metrics sit between these sections and
+carry no index. The footer closes the page.
 
----
+## Editing content
 
-### 🧩 What is the Solution
+Almost all copy lives in `src/constants/index.js`. Change it there, not in the
+components. This includes the new `coverageGroups`, `narrativeStages`,
+`narrativeOutputs`, `casefilePhases` and `casefileRecord` arrays.
 
-**NexBank** solves these problems by providing:
+## Design tokens
 
-- ⚡ **Vite** for fast, optimized builds  
-- 🎨 **Tailwind CSS** for responsive, customizable styling  
-- 🧠 **React.js** for modular, reusable components  
-- 🌍 Easy deployment on Vercel, Netlify, or other platforms  
-- 🛠️ Extendable sections for rapid customization
+| Token | Value | Use |
+| --- | --- | --- |
+| `canvas` | `#F2F0ED` | page background |
+| `panel` | `#E7E6E4` | panels |
+| `line` | `#D3CEC5` | 1px borders |
+| `ink` | `#0C0C0C` | main text and the primary button |
+| `muted` / `faint` | `#5E5A52` / `#807B71` | secondary text |
+| `night` / `night-raised` | `#0C0C0C` / `#151512` | dark sections and panels |
+| `night-line` / `night-text` | `#2C2A25` / `#F2F0ED` | rules and text on dark |
+| `night-muted` | `#A5A197` | secondary text on dark |
+| `accent` / `accent-ink` | `#FF4D00` / `#B23A00` | one accent: fills and text-safe orange |
+| `ok` / `warn` / `danger` | `#35701F` / `#8A5E0F` / `#B3311F` | status only |
 
----
+Type: Archivo for display and body, Open Sans for labels and data.
+Panels use `rounded-panel` (14px). Tags are square. Buttons are pills with a
+small rounded arrow chip. The marquee lives in `src/index.css`, not in the
+Tailwind theme.
 
-### 🚀 Result
+## Interactive states
 
-A polished, fully responsive business website template that:
+- Mobile menu: opens with the Menu button, closes with Escape or a link.
+- Console: tab list with arrow key support, selectable case list, per-tab panels.
+- Resources: accordion, one note open at a time, `aria-expanded` on the buttons.
+- Legal dialog: native `<dialog>`, closes with Escape, the close button or a
+  click outside.
+- Demo form: inline validation with error text and focus on the first invalid
+  field, then a success panel.
+- Coverage, narrative and case file are static reading sections. Each ends with
+  a link to the next useful place.
 
-- Loads quickly on all devices  
-- Provides reusable sections like hero banners, features, testimonials  
-- Can be extended with React components or converted to TypeScript  
-- Is ready for immediate deployment
+## Responsive checks
 
----
+Checked at 360, 768, 1024 and 1440 wide with the browser MCP. No horizontal
+scroll at any width. Grids collapse from four columns to two to one, section
+heads wrap cleanly and the demo form keeps its labels above the fields.
 
-### 🛠️ Technology Used
+## Before you launch
 
-Vite • React Js• Tailwind CSS • JavaScript • HTML • CSS
+1. The demo form does not send anything. Connect your endpoint in
+   `src/components/Demo.jsx`.
+2. Replace the placeholder legal text in `src/constants/index.js`.
+3. Replace the illustrative figures and outcome lines with your own measured
+   results. They are marked as illustrative on the page.
+4. Swap the favicon and social preview if you rename the brand.
 
----
+## Accessibility notes
 
-<div align="center">
-
-Designed and Developed with 🧠 by **Muhammad Tanveer Abbas** 🌟
-
-</div>
+Semantic sections with labelled regions, a skip link, visible focus rings,
+`aria-expanded` and `aria-controls` on the accordion and menu, labelled form
+fields with described errors, and a native dialog. Body text contrast is at
+least 4.5 to 1 on both canvases.

@@ -1,25 +1,47 @@
-import Billing from './Billing'
-import Business from './Business'
-import CardDeal from './CardDeal'
-import Clients from './Clients'
-import CTA from './CTA'
-import Feedback from './Feedback'
-import Footer from './Footer'
-import Hero from './Hero'
-import Navbar from './Navbar'
-import Stats from './Stats'
-import Testimonials from './Testimonials'
+import Navbar from "./Navbar";
+import Hero from "./Hero";
+import Surfaces from "./Surfaces";
+import Problem from "./Problem";
+import Platform from "./Platform";
+import Coverage from "./Coverage";
+import Metrics from "./Metrics";
+import Solutions from "./Solutions";
+import Narrative from "./Narrative";
+import Outcomes from "./Outcomes";
+import Deploy from "./Deploy";
+import Console from "./Console";
+import Casefile from "./Casefile";
+import Compare from "./Compare";
+import Industries from "./Industries";
+import Engagements from "./Engagements";
+import Resources from "./Resources";
+import Labs from "./Labs";
+import Faq from "./Faq";
+import Demo from "./Demo";
+import Footer from "./Footer";
+import Button from "./Button";
 
 export {
-    Billing,
-    Business,
-    CardDeal,
-    Clients,
-    CTA,
-    Feedback,
-    Footer,
-    Hero,
-    Navbar,
-    Stats,
-    Testimonials
-}
+  Navbar,
+  Hero,
+  Surfaces,
+  Problem,
+  Platform,
+  Coverage,
+  Metrics,
+  Solutions,
+  Narrative,
+  Outcomes,
+  Deploy,
+  Console,
+  Casefile,
+  Compare,
+  Industries,
+  Engagements,
+  Resources,
+  Labs,
+  Faq,
+  Demo,
+  Footer,
+  Button,
+};

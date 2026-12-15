@@ -1,58 +1,65 @@
 import styles from "../style";
-import { discount, robot } from "../assets";
-import GetStarted from "./GetStarted";
+import Button, { ArrowDownRight } from "./Button";
 
-const Hero = () => {
-  return (
-    <section id="home" className="flex md:flex-row flex-col py-12 md:py-20">
-      <div
-        className={`flex-1 ${styles.flexStart} flex-col xl:px-0 sm:px-16 px-6`}
-      >
-        <div className="flex flex-row items-center py-2 px-4 bg-discount-gradient rounded-[10px] mb-4">
-          <img src={discount} alt="discount" className="w-[32px] h-[32px]" />
-          <p className={`${styles.paragraph} ml-2`}>
-            <span className="text-white">20%</span> Discount For{" "}
-            <span className="text-white">1 Month</span> Account
-          </p>
-        </div>
+const Hero = () => (
+  <section
+    aria-label="Intro"
+    className="relative overflow-hidden border-b border-line bg-canvas"
+  >
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 hidden bg-cover bg-right bg-no-repeat sm:block"
+      style={{ backgroundImage: "url('/Hero-BG.jpeg')" }}
+    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-canvas/70"
+    />
 
-        <div className="flex flex-row justify-between items-center w-full">
-          <h1 className="flex-1 font-poppins font-semibold ss:text-[60px] text-[42px] text-white ss:leading-[80px] leading-[60px]">
-            The Next <br className="sm:block hidden" />
-            <span className="text-gradient">Generation</span>
-          </h1>
-          <div className="ss:flex hidden md:mr-4 mr-0">
-            <GetStarted />
+    <div className={`${styles.container} relative`}>
+      <div className="py-16 sm:py-20 lg:py-28">
+        <div className="max-w-2xl">
+          <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <ArrowDownRight className="h-7 w-7 self-start text-accent" />
+            <h1 className="mt-8 max-w-[13ch] font-display text-[clamp(2.7rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.04em] text-ink">
+              Protect the names that carry trust.
+            </h1>
+            <p className="mt-6 max-w-lg text-[17px] leading-[1.6] text-ink">
+              Agentic protection for brands, executives, locations and products.
+              One fleet finds impersonation across the open web and the dark web,
+              attributes the operator, and closes the case.
+            </p>
+
+            <div className="mt-9 inline-grid gap-3 sm:flex sm:flex-wrap sm:items-center">
+              <Button
+                as="a"
+                href="#demo"
+                justify="between"
+                className="w-full sm:w-auto"
+              >
+                Book a demo
+              </Button>
+              <Button
+                as="a"
+                href="#platform"
+                variant="outline"
+                justify="between"
+                className="w-full sm:w-auto"
+              >
+                See the platform
+              </Button>
+            </div>
+
+            <p className="mt-10 font-mono text-[9px] uppercase tracking-[0.16em] text-ink">
+              detect <span className="text-accent-ink">/</span> attribute{" "}
+              <span className="text-accent-ink">/</span> dismantle{" "}
+              <span className="text-accent-ink">/</span> confirm
+            </p>
           </div>
         </div>
-
-        <h1 className="font-poppins font-semibold ss:text-[56px] text-[38px] text-white ss:leading-[70px] leading-[55px] w-full">
-          Payment Method.
-        </h1>
-        <p className={`${styles.paragraph} max-w-[470px] mt-5`}>
-          Our team of experts uses a methodology to identify the credit cards
-          most likely to fit your needs. We examine annual percentage rates,
-          annual fees.
-        </p>
       </div>
-
-      <div className="flex-1 flex justify-center items-center md:justify-end md:my-0 my-10 relative max-h-[500px]">
-        <img
-          src={robot}
-          alt="billing"
-          className="w-full max-w-[600px] h-auto relative z-[5] md:mr-0"
-        />
-        <div className="absolute z-[0] w-[40%] h-[35%] top-0 pink__gradient" />
-        <div className="absolute z-[1] w-[80%] h-[80%] rounded-full white__gradient bottom-40" />
-        <div className="absolute z-[0] w-[50%] h-[50%] right-20 bottom-20 blue__gradient" />
-      </div>
-
-      {/* Mobile CTA */}
-      <div className="ss:hidden flex justify-center items-center mt-6">
-        <GetStarted />
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;

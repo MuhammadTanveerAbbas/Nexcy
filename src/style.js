@@ -1,30 +1,15 @@
 const styles = {
-  boxWidth: "xl:max-w-[1280px] w-full",
+  container: "mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10",
 
-  heading2:
-    "font-poppins font-semibold xs:text-[48px] text-[40px] text-white xs:leading-[76.8px] leading-[66.8px] w-full",
-  paragraph:
-    "font-poppins font-normal text-dimWhite text-[18px] leading-[30.8px]",
+  section: "border-t border-line",
+  sectionPad: "py-16 sm:py-20 lg:py-28",
 
-  flexCenter: "flex justify-center items-center",
-  flexStart: "flex justify-center items-start",
+  h2: "font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.025em] text-ink",
 
-  paddingX: "sm:px-16 px-6",
-  paddingY: "sm:py-16 py-6",
-  padding: "sm:px-16 px-6 sm:py-12 py-4",
+  body: "text-[16px] leading-[1.65] text-muted",
 
-  marginX: "sm:mx-16 mx-6",
-  marginY: "sm:my-16 my-6",
-};
-
-export const layout = {
-  section: `flex md:flex-row flex-col ${styles.paddingY}`,
-  sectionReverse: `flex md:flex-row flex-col-reverse ${styles.paddingY}`,
-
-  sectionImgReverse: `flex-1 flex ${styles.flexCenter} md:mr-10 mr-0 md:mt-0 mt-10 relative`,
-  sectionImg: `flex-1 flex ${styles.flexCenter} md:ml-10 ml-0 md:mt-0 mt-10 relative`,
-
-  sectionInfo: `flex-1 ${styles.flexStart} flex-col`,
+  linkArrow:
+    "group/link inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink transition-colors hover:text-accent-ink",
 };
 
 export default styles;

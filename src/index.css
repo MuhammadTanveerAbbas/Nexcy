@@ -1,126 +1,134 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  /* Paper side */
+  --color-canvas: #F2F0ED;
+  --color-panel: #E7E6E4;
+  --color-line: #D3CEC5;
+  --color-ink: #0C0C0C;
+  --color-muted: #5E5A52;
+  --color-faint: #807B71;
+  /* Instrument side */
+  --color-night: #0C0C0C;
+  --color-night-raised: #151512;
+  --color-night-line: #2C2A25;
+  --color-night-text: #F2F0ED;
+  --color-night-muted: #A5A197;
+  /* One signal */
+  --color-accent: #FF4D00;
+  --color-accent-ink: #B23A00;
+  --color-accent-soft: #FBE3D6;
+  --color-ok: #35701F;
+  --color-warn: #8A5E0F;
+  --color-danger: #B3311F;
+
+  --font-display: Archivo, system-ui, sans-serif;
+  --font-mono: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: 14px;
+
+  --animate-blink: blink 1.2s steps(1) infinite;
+  --animate-slide-top: slide-top .24s cubic-bezier(.22,.61,.36,1) both;
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes slide-top {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
 
 :root {
-  --primary: #00f6ff;
-  --secondary: #3f3e45;
-  --accent: #33bbcf;
-  --foreground: #ffffff;
-  --background: #0f0f1b;
-
-  --black-gradient: linear-gradient(144.39deg, #ffffff -278.56%, #6d6d6d -78.47%, #0f0f1b 91.61%);
-  --black-gradient-soft: linear-gradient(168.39deg, #1c1c28 -20%, #0f0f1b 91.61%);
-  --card-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.15);
+  --bg: #f2f0ed;
+  --fg: #0c0c0c;
+  --accent: #ff4d00;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
-.text-gradient {
-  background: radial-gradient(64.18% 64.18% at 71.16% 35.69%,
-      #def9fa 0.89%,
-      #9dedf0 42.04%,
-      #5ce1e6 71.54%,
-      #33bbcf 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+::selection {
+  background: var(--accent);
+  color: #0c0c0c;
 }
 
-.bg-blue-gradient {
-  background: linear-gradient(157.81deg,
-      #def9fa -43.27%,
-      #9dedf0 12.19%,
-      #5ce1e6 51.94%,
-      #33bbcf 90.29%);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.bg-black-gradient {
-  background: var(--black-gradient);
+section[id],
+footer[id] {
+  scroll-margin-top: 110px;
 }
 
-.bg-black-gradient-2 {
-  background: var(--black-gradient-soft);
+/* Diagonal lattice, drawn as crisp SVG lines. No gradients. */
+.lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23DAD4CA' stroke-width='1'%3E%3Cpath d='M-16 16L16-16M0 64L64 0M48 80L80 48'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.bg-gray-gradient {
-  background: linear-gradient(153.47deg, rgba(255, 255, 255, 0) -341.94%, #14101d 95.11%);
+.lattice-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%232A1F18' stroke-width='1'%3E%3Cpath d='M-16 16L16-16M0 64L64 0M48 80L80 48'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.bg-discount-gradient {
-  background: linear-gradient(125.17deg, #272727 0%, #11101d 100%);
+.marquee-track {
+  animation: marquee 52s linear infinite;
 }
 
-.box-shadow {
-  box-shadow: var(--card-shadow);
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
-/* Utility Animations */
-.sidebar {
-  animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-@keyframes slide-top {
-  0% {
-    transform: translateY(100px);
-    opacity: 0;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
-
-  100% {
-    transform: translateY(0);
-    opacity: 1;
+  to {
+    transform: translateX(-50%);
   }
 }
 
-/* Hover Effects */
-.feature-card {
-  background: transparent;
-  transition: all 0.3s ease;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .animate-blink,
+  .animate-slide-top {
+    animation: none;
+  }
 }
 
-.feature-card:hover {
-  background: var(--black-gradient);
-  box-shadow: var(--card-shadow);
+dialog::backdrop {
+  background: rgba(12, 12, 12, 0.45);
 }
 
-.feedback-container .feedback-card:last-child {
-  margin-right: 0;
+/* Scrollbars are hidden on every element, in every browser.
+   Scrolling itself is untouched: wheel, trackpad, touch and keyboard still work. */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge and IE */
 }
 
-.feedback-card {
-  background: transparent;
-  transition: background 0.3s ease;
-}
-
-.feedback-card:hover {
-  background: var(--black-gradient);
-}
-
-.blue__gradient {
-  background: linear-gradient(180deg, rgba(188, 165, 255, 0.1) 0%, #214d76 100%);
-  filter: blur(100px);
-}
-
-.pink__gradient {
-  background: linear-gradient(90deg, #f4c4f3 0%, #fc67fa 100%);
-  filter: blur(180px);
-}
-
-.white__gradient {
-  background: rgba(255, 255, 255, 0.3);
-  filter: blur(200px);
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, new Edge */
 }

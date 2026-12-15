@@ -1,53 +1,62 @@
-import React from "react";
 import {
-  Billing,
-  Business,
-  CardDeal,
-  Clients,
-  CTA,
-  Footer,
-  Hero,
   Navbar,
-  Stats,
-  Testimonials,
+  Hero,
+  Surfaces,
+  Problem,
+  Platform,
+  Coverage,
+  Metrics,
+  Solutions,
+  Narrative,
+  Outcomes,
+  Deploy,
+  Console,
+  Casefile,
+  Compare,
+  Industries,
+  Engagements,
+  Resources,
+  Labs,
+  Faq,
+  Demo,
+  Footer,
 } from "./components";
-import styles from "./style";
 
 const App = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-primary overflow-hidden">
-      {/* Top Section */}
-      <div className={`${styles.paddingX} ${styles.flexCenter}`}>
-        <div className={`${styles.boxWidth}`}>
-          <Navbar />
-        </div>
-      </div>
+    <div id="top" className="min-h-screen bg-canvas font-display text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.14em] focus:text-canvas"
+      >
+        Skip to content
+      </a>
 
-      <main className="flex-grow">
-        <div className={`bg-primary ${styles.flexStart}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Hero />
-          </div>
-        </div>
-        <div className={`bg-primary ${styles.paddingX} ${styles.flexStart}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Stats />
-            <Business />
-            <Billing />
-            <CardDeal />
-            <Testimonials />
-            <Clients />
-            <CTA />
-          </div>
-        </div>
+      <Navbar />
+
+      <main id="main">
+        <Hero />
+        <Surfaces />
+        <Problem />
+        <Platform />
+        <Coverage />
+        <Metrics />
+        <Solutions />
+        <Narrative />
+        <Outcomes />
+        <Deploy />
+        <Console />
+        <Casefile />
+        <Compare />
+        <Industries />
+        <Engagements />
+        <Resources />
+        <Labs />
+        <Faq />
+        <Demo />
       </main>
 
-      {/* Footer Sticks to Bottom */}
-      <div className={`${styles.paddingX} ${styles.flexCenter}`}>
-        <div className={`${styles.boxWidth}`}>
-          <Footer />
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 };
